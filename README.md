@@ -1,3 +1,5 @@
+Members only - Un projet on rails  de The Odin project pour pratiquer l'authentification et les associations
+
 # README
 
 This README would normally document whatever steps are necessary to get the

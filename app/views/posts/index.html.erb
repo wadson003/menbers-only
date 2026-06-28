@@ -1,0 +1,29 @@
+<h1> Le club - fil d'actualite</h1>
+
+<% if user_signed_in? %>
+  <p>Bienvenue ! vous etes connecte. <%= link_to "Se deconnecter", destroy_user_session_path, data: { turbo_method: :delete } %></p>
+  <%= link_to "Nouvelle publication", new_post_path %>
+<% else %>
+  <p><%= link_to "Se connecter", new_user_session_path %> ou <%= link_to "Sinscrire", new_user_registration_path %> pour voir qui a ecrit les messages.</p>
+<% end %>
+
+<hr>
+
+<div id="posts">
+    <% @posts.each do |post| %>
+      <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h2><%= post.title %></h2>
+        <p><%= post.body %></p>
+
+        <small>
+        publier par:
+        <% if user_signed_in? %>
+          <strong><%= post.user.email %></strong>
+        <% else %>
+          <span style="color: gray; font-style: italic;">[Auteur masque - Membres uniquement]</span>
+        <% end %>
+        </small>
+      </div>
+    <% end %>
+</div>
+       
